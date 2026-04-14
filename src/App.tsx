@@ -53,7 +53,10 @@ function Home({
   const [loading, setLoading] = React.useState(false);
 
   React.useEffect(() => {
-    if (!search.trim()) return;
+    if (!search.trim()) {
+      setMovies([]);
+      return;
+    }
 
     setLoading(true);
 
@@ -84,7 +87,11 @@ function Home({
           {movies.map((movie) => (
             <Link to={`/movie/${movie.imdbID}`} key={movie.imdbID} className="movie-card">
               <img
-                src={movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300x450?text=No+Image"}
+                src={
+                  movie.Poster !== "N/A"
+                    ? movie.Poster
+                    : "https://via.placeholder.com/300x450?text=No+Image"
+                }
                 alt={movie.Title}
                 className="movie-poster"
               />
@@ -133,7 +140,7 @@ function MovieDetailsPage() {
     );
   }
 
-  if (!movie) {
+  if (!movie || !movie.Title) {
     return (
       <div className="details-page">
         <Link to="/" className="back-link">
@@ -152,7 +159,11 @@ function MovieDetailsPage() {
 
       <div className="details-card">
         <img
-          src={movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/300x450?text=No+Image"}
+          src={
+            movie.Poster !== "N/A"
+              ? movie.Poster
+              : "https://via.placeholder.com/300x450?text=No+Image"
+          }
           alt={movie.Title}
           className="details-poster"
         />
